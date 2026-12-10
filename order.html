@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اطلب · زعرب للكنافة النابلسية</title>
+<meta name="description" content="اطلب كنافة زعرب على واتساب · الدفع كاش عند الاستلام · 01010205071">
+<meta name="theme-color" content="#FBF4E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="1-style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="index.html"><span class="mark">ز</span>
+    <span><b>زعرب</b><small>للكنافة النابلسية</small></span></a>
+  <nav class="nav">
+    <a href="index.html" class="">الرئيسية</a>
+    <a href="items.html" class="">الأصناف</a>
+    <a class="pill" href="order.html">اطلب</a>
+  </nav>
+</div></header>
+<main class="page"><div class="wrap">
+  <h1 class="h-title">اطلب</h1>
+  <p class="lede">اختار الأصناف والمقاسات، اكتب بياناتك، والطلب كامل يتبعت على واتساب. الدفع كاش عند الاستلام.</p>
+
+  <div class="order">
+    <section class="panel">
+      <h2>الأصناف</h2>
+      <div class="row">
+        <div class="field" style="flex:2"><label for="sel">الصنف</label><select id="sel"></select></div>
+        <div class="field" style="flex:1.4"><label for="size">المقاس</label><select id="size"></select></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1"><label for="qty">الكمية</label>
+          <input id="qty" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
+        <div class="field" style="flex:1;display:flex;align-items:flex-end">
+          <button class="add" id="add" type="button">أضف الطلب</button></div>
+      </div>
+      <ul class="lines" id="lines"></ul>
+      <p class="empty" id="empty">مفيش أصناف لسه. اختار من فوق واضغط "أضف الطلب".</p>
+      <div class="total"><span>الإجمالي</span><span><b id="total">0</b> ج.م</span></div>
+
+      <h2 style="margin-top:18px">بياناتك</h2>
+      <div class="field"><label for="nm">الاسم</label><input id="nm" type="text" autocomplete="name" placeholder="اسمك"></div>
+      <div class="row">
+        <div class="field"><label for="ph">الموبايل</label>
+          <input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+        <div class="field"><label for="ar">المنطقة</label>
+          <input id="ar" type="text" placeholder="مثلاً: العريش - الشلاق"></div>
+      </div>
+      <div class="field"><label for="ad">العنوان بالتفصيل</label>
+        <textarea id="ad" rows="2" placeholder="اسم الشارع وعلامة مميزة"></textarea></div>
+      <div class="field"><label for="nt">ملاحظات (اختياري)</label>
+        <input id="nt" type="text" placeholder="مثلاً: قطر زيادة على الجنب"></div>
+      <p class="err" id="err">اكتب الاسم والموبايل والعنوان الأول.</p>
+    </section>
+
+    <aside>
+      <section class="panel">
+        <h2>الفاتورة</h2>
+        <ul class="lines" id="lines2"></ul>
+        <div class="total"><span>الإجمالي</span><span><b id="total2">0</b> ج.م</span></div>
+        <button class="send" id="send" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.6-3.5-3.7-3.7c-.1-.2-.9-1.2-.9-2.3s.6-1.6.8-1.8c.2-.2.4-.3.6-.3h.4c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.5 1 1.8 1.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.6-.1 1.1Z"/></svg>
+          ابعت الطلب على واتساب
+        </button>
+        <p class="err" id="err2">مفيش أصناف في الطلب.</p>
+        <div class="cash"><b>الدفع كاش عند الاستلام</b><br>
+          مش بناخد أي دفع أونلاين. بتدفع للمندوب وقت الاستلام، وأي استفسار على
+          <a href="tel:+201010205071">01010205071</a>.</div>
+      </section>
+    </aside>
+  </div>
+</div></main>
+<script>
+const P = [{"id": 0, "name": "كنافة نابلسية", "note": "جبنة عكاوي وقطر على الجنب", "photo": "4-kunafa-nabulsi.jpg", "sizes": [["طبق صغير", 40], ["طبق كبير", 60], ["ربع كيلو", 95], ["نص كيلو", 190], ["كيلو", 380]]}, {"id": 1, "name": "جلاش بالقشطة", "note": "قشطة بلدي وفستق حلبي", "photo": "5-kunafa-qishta.jpg", "sizes": [["طبق صغير", 40], ["ربع كيلو", 60], ["نص كيلو", 125], ["كيلو", 250]]}, {"id": 2, "name": "بقلاوة أصابع سوداني ومكسرات", "note": "طبقات رقيقة وسمنة بلدي", "photo": "2-baklava.jpg", "sizes": [["طبق صغير", 40], ["ربع كيلو", 60], ["نص كيلو", 125], ["كيلو", 250]]}, {"id": 3, "name": "نمورة بالقرفة", "note": "سميد وجوز هند وقرفة", "photo": "6-namoura.jpg", "sizes": [["طبق صغير", 40], ["ربع كيلو", 60], ["نص كيلو", 125], ["كيلو", 250]]}];
+const PHONE = '201010205071';
+const sel = document.getElementById('sel'), sizeSel = document.getElementById('size');
+const qty = document.getElementById('qty'), addBtn = document.getElementById('add');
+const lines = document.getElementById('lines'), lines2 = document.getElementById('lines2');
+const emptyEl = document.getElementById('empty'), totalEl = document.getElementById('total');
+const total2El = document.getElementById('total2'), sendBtn = document.getElementById('send');
+const errEl = document.getElementById('err'), err2El = document.getElementById('err2');
+let cart = [];
+
+P.forEach(function(p, i){
+  const o = document.createElement('option');
+  o.value = String(i); o.textContent = p.name;
+  sel.appendChild(o);
+});
+
+function fillSizes(){
+  const p = P[Number(sel.value)];
+  sizeSel.innerHTML = '';
+  p.sizes.forEach(function(s, i){
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = s[0] + ' — ' + s[1] + ' ج.م';
+    sizeSel.appendChild(o);
+  });
+}
+sel.addEventListener('change', fillSizes);
+fillSizes();
+
+function total(){ return cart.reduce(function(a, l){ return a + l.price * l.qty; }, 0); }
+
+function render(){
+  [lines, lines2].forEach(function(ul){
+    ul.innerHTML = '';
+    cart.forEach(function(l, i){
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.innerHTML = l.name + '<small>' + l.size + ' × ' + l.qty + '</small>';
+      const right = document.createElement('b');
+      right.textContent = (l.price * l.qty) + ' ج.م';
+      li.appendChild(left); li.appendChild(right);
+      if (ul === lines){
+        const del = document.createElement('button');
+        del.className = 'del'; del.type = 'button'; del.textContent = 'شيل';
+        del.addEventListener('click', function(){ cart.splice(i, 1); render(); });
+        li.appendChild(del);
+      }
+      ul.appendChild(li);
+    });
+  });
+  totalEl.textContent = total(); total2El.textContent = total();
+  emptyEl.style.display = cart.length ? 'none' : 'block';
+  sendBtn.disabled = cart.length === 0;
+  err2El.classList.toggle('on', cart.length === 0 && err2El.dataset.tried === '1');
+}
+
+addBtn.addEventListener('click', function(){
+  const p = P[Number(sel.value)];
+  const si = Number(sizeSel.value);
+  const n = Math.max(1, Math.min(50, Number(qty.value) || 1));
+  cart.push({ name: p.name, size: p.sizes[si][0], price: p.sizes[si][1], qty: n });
+  render();
+});
+
+function addFromQuery(){
+  const q = new URLSearchParams(location.search);
+  if (!q.has('i')) return;
+  const i = Number(q.get('i')), si = Number(q.get('s') || 0);
+  const p = P[i];
+  if (!p || !p.sizes[si]) return;
+  sel.value = String(i); fillSizes(); sizeSel.value = String(si);
+  cart.push({ name: p.name, size: p.sizes[si][0], price: p.sizes[si][1], qty: 1 });
+  render();
+}
+addFromQuery();
+(function readBag(){
+  var raw = null;
+  try { raw = JSON.parse(localStorage.getItem('zaarab_cart') || '[]'); } catch(e){ raw = []; }
+  if (!Array.isArray(raw) || !raw.length) return;
+  raw.forEach(function(l){
+    if (!l || !l.name) return;
+    var q = Math.max(1, Math.min(50, Number(l.qty) || 1));
+    cart.push({ name: l.name, size: l.size || '', price: Number(l.price) || 0, qty: q });
+  });
+  try { localStorage.removeItem('zaarab_cart'); } catch(e){}
+  render();
+})();
+render();
+
+sendBtn.addEventListener('click', function(){
+  err2El.dataset.tried = '1';
+  const nm = document.getElementById('nm').value.trim();
+  const ph = document.getElementById('ph').value.trim();
+  const ar = document.getElementById('ar').value.trim();
+  const ad = document.getElementById('ad').value.trim();
+  const nt = document.getElementById('nt').value.trim();
+  if (!cart.length){ err2El.classList.add('on'); return; }
+  if (!nm || !ph || !ad){ errEl.classList.add('on'); document.getElementById('nm').focus(); return; }
+  errEl.classList.remove('on');
+  const rows = cart.map(function(l){
+    return '• ' + l.name + ' — ' + l.size + ' × ' + l.qty + ' = ' + (l.price * l.qty) + ' ج.م';
+  }).join('\n');
+  const msg = 'طلب جديد من موقع زعرب\n' + rows +
+    '\n\nالإجمالي: ' + total() + ' ج.م' +
+    '\nالاسم: ' + nm +
+    '\nالموبايل: ' + ph +
+    (ar ? '\nالمنطقة: ' + ar : '') +
+    '\nالعنوان: ' + ad +
+    (nt ? '\nملاحظات: ' + nt : '') +
+    '\nالدفع: كاش عند الاستلام';
+  window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg), '_blank');
+});
+</script>
+</body>
+</html>
